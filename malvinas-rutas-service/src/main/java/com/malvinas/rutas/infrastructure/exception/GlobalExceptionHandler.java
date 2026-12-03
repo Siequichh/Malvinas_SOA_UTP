@@ -46,10 +46,30 @@ public class GlobalExceptionHandler {
                 .body(new ErrorResponse(400, "Bad Request", ex.getMessage(), req.getRequestURI(), LocalDateTime.now()));
     }
 
+    /** Restriccion de BD violada (registro duplicado, valor muy largo, FK): 409 en vez de 500. */
+    @ExceptionHandler(org.springframework.dao.DataIntegrityViolationException.class)
+    public ResponseEntity<ErrorResponse> handleIntegrity(org.springframework.dao.DataIntegrityViolationException ex, HttpServletRequest req) {
+        log.warn("Integridad de datos [{}]: {}", req.getRequestURI(), ex.getMostSpecificCause().getMessage());
+        return ResponseEntity.status(HttpStatus.CONFLICT)
+                .body(new ErrorResponse(409, "Conflict", "El registro viola una restriccion de datos (duplicado o valor invalido)", req.getRequestURI(), LocalDateTime.now()));
+    }
+
+    @ExceptionHandler(org.springframework.http.converter.HttpMessageNotReadableException.class)
+    public ResponseEntity<ErrorResponse> handleUnreadable(org.springframework.http.converter.HttpMessageNotReadableException ex, HttpServletRequest req) {
+        return ResponseEntity.badRequest()
+                .body(new ErrorResponse(400, "Bad Request", "Cuerpo de la peticion invalido o mal formado", req.getRequestURI(), LocalDateTime.now()));
+    }
+
+    @ExceptionHandler(org.springframework.security.access.AccessDeniedException.class)
+    public ResponseEntity<ErrorResponse> handleAccessDenied(org.springframework.security.access.AccessDeniedException ex, HttpServletRequest req) {
+        return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                .body(new ErrorResponse(403, "Forbidden", "Acceso denegado", req.getRequestURI(), LocalDateTime.now()));
+    }
+
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorResponse> handleGeneral(Exception ex, HttpServletRequest req) {
         log.error("Unhandled exception [{}]: {}", req.getRequestURI(), ex.getMessage(), ex);
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                .body(new ErrorResponse(500, "Internal Server Error", ex.getMessage(), req.getRequestURI(), LocalDateTime.now()));
+                .body(new ErrorResponse(500, "Internal Server Error", "Error interno del servidor", req.getRequestURI(), LocalDateTime.now()));
     }
 }

@@ -13,6 +13,7 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.doNothing;
+import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -26,7 +27,21 @@ class CargasFlowTest {
     @MockitoBean VehiculosServiceClient vehiculosClient;
 
     @Test
+    void createLoad_withUnknownPlate_isRejected() throws Exception {
+        when(vehiculosClient.vehicleExists("ZZZ-999")).thenReturn(false);
+
+        mvc.perform(post("/api/loads")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{\"vehiclePlate\":\"ZZZ-999\",\"mobilizerId\":1}")
+                .header("X-Internal-Key", "dev-internal-key")
+                .header("X-Employee-Id", "6")
+                .header("X-Employee-Role", "MOV"))
+           .andExpect(status().isBadRequest());
+    }
+
+    @Test
     void createLoad_thenComplete() throws Exception {
+        when(vehiculosClient.vehicleExists(anyString())).thenReturn(true);
         doNothing().when(vehiculosClient).changeVehicleStatus(anyString(), anyString(), anyString());
 
         String response = mvc.perform(post("/api/loads")

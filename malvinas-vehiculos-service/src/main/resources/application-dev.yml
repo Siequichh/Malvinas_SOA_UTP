@@ -25,6 +25,13 @@ spring:
     jpa:
       repositories:
         bootstrap-mode: deferred
+  # Cada servicio lleva su propio historial de Flyway en su esquema (antes los 4 compartian
+  # public.flyway_schema_history y solo arrancaba el primero; los demas fallaban la validacion).
+  flyway:
+    schemas: vehicles
+    default-schema: vehicles
+    baseline-on-migrate: true
+    baseline-version: 1
   sql:
     init:
       mode: always

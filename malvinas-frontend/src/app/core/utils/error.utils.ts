@@ -5,6 +5,7 @@ export function parseLoginError(err: any): string {
   const status = err?.status;
   if (status === 401 || status === 403 || status === 404) return 'DNI o contraseña incorrectos.';
   if (status === 400) return err?.error?.message || 'Revisa el DNI (8 dígitos) y la contraseña.';
+  if (status === 423) return err?.error?.message || 'Cuenta bloqueada por intentos fallidos. Intenta en 15 minutos.';
   if (status === 429) return 'Demasiados intentos. Espera un minuto antes de reintentar.';
   if (WAKING.includes(status)) return 'El servidor está iniciando. Espera un minuto y vuelve a intentar.';
   return 'No se pudo iniciar sesión. Intenta nuevamente.';

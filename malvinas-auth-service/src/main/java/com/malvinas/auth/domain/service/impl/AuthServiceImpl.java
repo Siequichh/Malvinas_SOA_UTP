@@ -12,12 +12,23 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.time.Duration;
+import java.time.Instant;
+import java.util.concurrent.ConcurrentHashMap;
+
 @Service
 public class AuthServiceImpl implements AuthService {
 
     private final PersonalServiceClient personalClient;
     private final JwtService jwtService;
     private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
+
+    /** Bloqueo de cuenta: MAX_FAILURES intentos fallidos seguidos bloquean el DNI durante LOCK_TIME. */
+    static final int MAX_FAILURES = 5;
+    static final Duration LOCK_TIME = Duration.ofMinutes(15);
+    private record Attempts(int failures, Instant lockedUntil) {}
+    // ponytail: en memoria y por instancia (auth-service corre con 1 instancia); Redis si se escala
+    private final ConcurrentHashMap<String, Attempts> attempts = new ConcurrentHashMap<>();
 
     public AuthServiceImpl(PersonalServiceClient personalClient, JwtService jwtService) {
         this.personalClient = personalClient;
@@ -26,12 +37,30 @@ public class AuthServiceImpl implements AuthService {
 
     @Override
     public LoginResponse login(LoginRequest request) {
-        EmployeeAuthInfo emp = personalClient.findByDni(request.dni());
+        String dni = request.dni();
+        Attempts current = attempts.get(dni);
+        if (current != null && current.lockedUntil() != null && Instant.now().isBefore(current.lockedUntil())) {
+            long min = Math.max(1, Duration.between(Instant.now(), current.lockedUntil()).toMinutes() + 1);
+            throw new ResponseStatusException(HttpStatus.LOCKED,
+                "Cuenta bloqueada por " + MAX_FAILURES + " intentos fallidos. Intente de nuevo en " + min + " min.");
+        }
+        EmployeeAuthInfo emp = personalClient.findByDni(dni);
         if (emp == null || !Boolean.TRUE.equals(emp.isActive())
                 || !passwordEncoder.matches(request.password(), emp.passwordHash())) {
+            registerFailure(dni);
             throw invalid();
         }
+        attempts.remove(dni);
         return issueTokens(emp);
+    }
+
+    private void registerFailure(String dni) {
+        attempts.compute(dni, (k, prev) -> {
+            int failures = (prev == null || prev.lockedUntil() != null ? 0 : prev.failures()) + 1;
+            return failures >= MAX_FAILURES
+                ? new Attempts(failures, Instant.now().plus(LOCK_TIME))
+                : new Attempts(failures, null);
+        });
     }
 
     @Override

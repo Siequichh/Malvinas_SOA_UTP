@@ -29,7 +29,8 @@ export class AppLayoutComponent implements OnInit, OnDestroy {
     { label: 'Cargas',     icon: 'pi pi-box',       route: '/cargas',    roles: ['ADM','SUP','MOV'] },
     { label: 'Personal',   icon: 'pi pi-users',     route: '/personal',  roles: ['ADM'] },
     { label: 'Rutas',      icon: 'pi pi-map',       route: '/rutas',     roles: ['ADM','SUP','DRV','SEC'] },
-    { label: 'Reportes',   icon: 'pi pi-chart-bar', route: '/reportes',  roles: ['ADM','SUP'] }
+    { label: 'Reportes',   icon: 'pi pi-chart-bar', route: '/reportes',  roles: ['ADM','SUP'] },
+    { label: 'Auditoría',  icon: 'pi pi-shield',    route: '/auditoria', roles: ['ADM'] }
   ];
 
   private readonly titleMap: Record<string, string> = {
@@ -39,7 +40,12 @@ export class AppLayoutComponent implements OnInit, OnDestroy {
     '/personal':  'Gestión de Personal',
     '/rutas':     'Rutas y Despachos',
     '/reportes':  'Reportes y KPIs',
+    '/auditoria': 'Auditoría',
   };
+
+  private titleFor(url: string): string {
+    return this.titleMap[url] ?? (url.startsWith('/auditoria') ? 'Auditoría' : 'Malvina');
+  }
 
   private readonly roleLabels: Record<string, string> = {
     ADM: 'Administrador',
@@ -96,7 +102,7 @@ export class AppLayoutComponent implements OnInit, OnDestroy {
       filter(e => e instanceof NavigationEnd)
     ).subscribe((e: any) => {
       const url = (e.urlAfterRedirects as string).split('?')[0];
-      this.pageTitle.set(this.titleMap[url] ?? 'Malvina');
+      this.pageTitle.set(this.titleFor(url));
       if (window.innerWidth <= 768) this.sidebarOpen.set(false);
     });
   }
@@ -104,7 +110,7 @@ export class AppLayoutComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.layout.applyTheme();
     const url = this.router.url.split('?')[0];
-    this.pageTitle.set(this.titleMap[url] ?? 'Malvina');
+    this.pageTitle.set(this.titleFor(url));
     this.startBackgroundPolling();
   }
 

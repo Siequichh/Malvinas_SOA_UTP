@@ -53,6 +53,26 @@ export const routes: Routes = [
         canActivate: [roleGuard],
         data: { roles: ['ADM', 'SUP'] },
         loadComponent: () => import('./features/reportes/reportes.component').then(m => m.ReportesComponent)
+      },
+      // Modulo de auditoria (solo ADM): resumen + una pestana por area
+      {
+        path: 'auditoria',
+        canActivate: [roleGuard],
+        data: { roles: ['ADM'] },
+        loadComponent: () => import('./features/auditoria/auditoria-shell.component').then(m => m.AuditoriaShellComponent),
+        children: [
+          { path: '', loadComponent: () => import('./features/auditoria/auditoria-hub.component').then(m => m.AuditoriaHubComponent) },
+          { path: 'accesos', loadComponent: () => import('./features/auditoria/modulos/accesos.component').then(m => m.AccesosComponent) },
+          { path: 'seguridad', loadComponent: () => import('./features/auditoria/modulos/seguridad.component').then(m => m.SeguridadComponent) },
+          { path: 'base-datos', loadComponent: () => import('./features/auditoria/modulos/base-datos.component').then(m => m.BaseDatosComponent) },
+          { path: 'logs', loadComponent: () => import('./features/auditoria/modulos/logs.component').then(m => m.LogsComponent) },
+          { path: 'cambios', loadComponent: () => import('./features/auditoria/modulos/cambios.component').then(m => m.CambiosComponent) },
+          { path: 'crud', loadComponent: () => import('./features/auditoria/modulos/crud.component').then(m => m.CrudComponent) },
+          { path: 'iso27001', loadComponent: () => import('./features/auditoria/modulos/iso.component').then(m => m.IsoComponent) },
+          { path: 'rendimiento', loadComponent: () => import('./features/auditoria/modulos/rendimiento.component').then(m => m.RendimientoComponent) },
+          { path: 'disponibilidad', loadComponent: () => import('./features/auditoria/modulos/disponibilidad.component').then(m => m.DisponibilidadComponent) },
+          { path: 'respaldo', loadComponent: () => import('./features/auditoria/modulos/respaldo.component').then(m => m.RespaldoComponent) },
+        ]
       }
     ]
   },

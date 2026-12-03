@@ -2,6 +2,18 @@ spring:
   config:
     activate:
       on-profile: dev
+  datasource:
+    url: jdbc:postgresql://${LOCAL_DB_HOST:localhost}:5432/${LOCAL_DB_NAME:malvinas_db}
+    username: ${LOCAL_DB_USERNAME:postgres}
+    password: ${LOCAL_DB_PASSWORD:postgres}
+    hikari:
+      maximum-pool-size: 5
+  flyway:
+    enabled: true
+    schemas: audit
+    default-schema: audit
+    baseline-on-migrate: true
+    baseline-version: 0
   jackson:
     time-zone: America/Bogota
 
