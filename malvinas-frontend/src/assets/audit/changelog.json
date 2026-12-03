@@ -1,6 +1,438 @@
 {
- "generatedAt": "2026-12-01T17:56:27.878Z",
+ "generatedAt": "2026-12-03T22:33:10.632Z",
  "commits": [
+  {
+   "hash": "452f7983",
+   "author": "Siequichh",
+   "email": "1***@users.noreply.github.com",
+   "date": "2026-12-03T00:30:01-05:00",
+   "message": "Merge branch 'dev'",
+   "files": []
+  },
+  {
+   "hash": "9be1160a",
+   "author": "Siequichh",
+   "email": "1***@users.noreply.github.com",
+   "date": "2026-12-03T00:29:22-05:00",
+   "message": "fix: responsive tabs",
+   "files": [
+    {
+     "path": "malvinas-frontend/src/app/features/auditoria/auditoria.scss",
+     "kind": "code",
+     "module": "malvinas-frontend"
+    },
+    {
+     "path": "malvinas-frontend/src/app/features/auditoria/modulos/accesos.component.ts",
+     "kind": "code",
+     "module": "malvinas-frontend"
+    }
+   ]
+  },
+  {
+   "hash": "77a8cdff",
+   "author": "Siequichh",
+   "email": "1***@users.noreply.github.com",
+   "date": "2026-12-02T23:06:46-05:00",
+   "message": "Merge branch 'dev'",
+   "files": []
+  },
+  {
+   "hash": "5b45dd79",
+   "author": "Siequichh",
+   "email": "1***@users.noreply.github.com",
+   "date": "2026-12-02T23:06:13-05:00",
+   "message": "feat: módulo de auditoría con los 10 puntos demostrables en vivo",
+   "files": [
+    {
+     "path": ".gitignore",
+     "kind": "config",
+     "module": "(raíz)"
+    },
+    {
+     "path": "malvinas-api-gateway/.env.example",
+     "kind": "config",
+     "module": "malvinas-api-gateway"
+    },
+    {
+     "path": "malvinas-api-gateway/pom.xml",
+     "kind": "config",
+     "module": "malvinas-api-gateway"
+    },
+    {
+     "path": "malvinas-api-gateway/src/main/java/com/malvinas/gateway/config/GatewayRoutesConfig.java",
+     "kind": "code",
+     "module": "malvinas-api-gateway"
+    },
+    {
+     "path": "malvinas-api-gateway/src/main/java/com/malvinas/gateway/filter/AccessLogFilter.java",
+     "kind": "code",
+     "module": "malvinas-api-gateway"
+    },
+    {
+     "path": "malvinas-api-gateway/src/main/java/com/malvinas/gateway/filter/JwtAuthFilter.java",
+     "kind": "code",
+     "module": "malvinas-api-gateway"
+    },
+    {
+     "path": "malvinas-api-gateway/src/main/resources/application-dev.yml",
+     "kind": "config",
+     "module": "malvinas-api-gateway"
+    },
+    {
+     "path": "malvinas-api-gateway/src/main/resources/application-prod.yml",
+     "kind": "config",
+     "module": "malvinas-api-gateway"
+    },
+    {
+     "path": "malvinas-auth-service/pom.xml",
+     "kind": "config",
+     "module": "malvinas-auth-service"
+    },
+    {
+     "path": "malvinas-auth-service/src/main/java/com/malvinas/auth/domain/service/impl/AuthServiceImpl.java",
+     "kind": "code",
+     "module": "malvinas-auth-service"
+    },
+    {
+     "path": "malvinas-auth-service/src/main/java/com/malvinas/auth/infrastructure/exception/GlobalExceptionHandler.java",
+     "kind": "code",
+     "module": "malvinas-auth-service"
+    },
+    {
+     "path": "malvinas-auth-service/src/main/resources/application-prod.yml",
+     "kind": "config",
+     "module": "malvinas-auth-service"
+    },
+    {
+     "path": "malvinas-auth-service/src/test/java/com/malvinas/auth/AuthLockoutTest.java",
+     "kind": "code",
+     "module": "malvinas-auth-service"
+    },
+    {
+     "path": "malvinas-cargas-service/pom.xml",
+     "kind": "config",
+     "module": "malvinas-cargas-service"
+    },
+    {
+     "path": "malvinas-cargas-service/src/main/java/com/malvinas/cargas/domain/service/impl/LoadServiceImpl.java",
+     "kind": "code",
+     "module": "malvinas-cargas-service"
+    },
+    {
+     "path": "malvinas-cargas-service/src/main/java/com/malvinas/cargas/infrastructure/client/VehiculosServiceClient.java",
+     "kind": "code",
+     "module": "malvinas-cargas-service"
+    },
+    {
+     "path": "malvinas-cargas-service/src/main/java/com/malvinas/cargas/infrastructure/exception/GlobalExceptionHandler.java",
+     "kind": "code",
+     "module": "malvinas-cargas-service"
+    },
+    {
+     "path": "malvinas-cargas-service/src/main/resources/application-dev.yml",
+     "kind": "config",
+     "module": "malvinas-cargas-service"
+    },
+    {
+     "path": "malvinas-cargas-service/src/main/resources/application-prod.yml",
+     "kind": "config",
+     "module": "malvinas-cargas-service"
+    },
+    {
+     "path": "malvinas-cargas-service/src/test/java/com/malvinas/cargas/CargasFlowTest.java",
+     "kind": "code",
+     "module": "malvinas-cargas-service"
+    },
+    {
+     "path": "malvinas-eureka-server/pom.xml",
+     "kind": "config",
+     "module": "malvinas-eureka-server"
+    },
+    {
+     "path": "malvinas-frontend/angular.json",
+     "kind": "config",
+     "module": "malvinas-frontend"
+    },
+    {
+     "path": "malvinas-frontend/package.json",
+     "kind": "config",
+     "module": "malvinas-frontend"
+    },
+    {
+     "path": "malvinas-frontend/scripts/changelog.mjs",
+     "kind": "code",
+     "module": "malvinas-frontend"
+    },
+    {
+     "path": "malvinas-frontend/src/app/app.routes.ts",
+     "kind": "code",
+     "module": "malvinas-frontend"
+    },
+    {
+     "path": "malvinas-frontend/src/app/core/services/audit.service.ts",
+     "kind": "code",
+     "module": "malvinas-frontend"
+    },
+    {
+     "path": "malvinas-frontend/src/app/core/utils/error.utils.ts",
+     "kind": "code",
+     "module": "malvinas-frontend"
+    },
+    {
+     "path": "malvinas-frontend/src/app/features/auditoria/audit-kit.ts",
+     "kind": "code",
+     "module": "malvinas-frontend"
+    },
+    {
+     "path": "malvinas-frontend/src/app/features/auditoria/auditoria-hub.component.ts",
+     "kind": "code",
+     "module": "malvinas-frontend"
+    },
+    {
+     "path": "malvinas-frontend/src/app/features/auditoria/auditoria-shell.component.ts",
+     "kind": "code",
+     "module": "malvinas-frontend"
+    },
+    {
+     "path": "malvinas-frontend/src/app/features/auditoria/auditoria.scss",
+     "kind": "code",
+     "module": "malvinas-frontend"
+    },
+    {
+     "path": "malvinas-frontend/src/app/features/auditoria/iso-controls.ts",
+     "kind": "code",
+     "module": "malvinas-frontend"
+    },
+    {
+     "path": "malvinas-frontend/src/app/features/auditoria/modulos/accesos.component.ts",
+     "kind": "code",
+     "module": "malvinas-frontend"
+    },
+    {
+     "path": "malvinas-frontend/src/app/features/auditoria/modulos/base-datos.component.ts",
+     "kind": "code",
+     "module": "malvinas-frontend"
+    },
+    {
+     "path": "malvinas-frontend/src/app/features/auditoria/modulos/cambios.component.ts",
+     "kind": "code",
+     "module": "malvinas-frontend"
+    },
+    {
+     "path": "malvinas-frontend/src/app/features/auditoria/modulos/crud.component.ts",
+     "kind": "code",
+     "module": "malvinas-frontend"
+    },
+    {
+     "path": "malvinas-frontend/src/app/features/auditoria/modulos/disponibilidad.component.ts",
+     "kind": "code",
+     "module": "malvinas-frontend"
+    },
+    {
+     "path": "malvinas-frontend/src/app/features/auditoria/modulos/iso.component.ts",
+     "kind": "code",
+     "module": "malvinas-frontend"
+    },
+    {
+     "path": "malvinas-frontend/src/app/features/auditoria/modulos/logs.component.ts",
+     "kind": "code",
+     "module": "malvinas-frontend"
+    },
+    {
+     "path": "malvinas-frontend/src/app/features/auditoria/modulos/rendimiento.component.ts",
+     "kind": "code",
+     "module": "malvinas-frontend"
+    },
+    {
+     "path": "malvinas-frontend/src/app/features/auditoria/modulos/respaldo.component.ts",
+     "kind": "code",
+     "module": "malvinas-frontend"
+    },
+    {
+     "path": "malvinas-frontend/src/app/features/auditoria/modulos/seguridad.component.ts",
+     "kind": "code",
+     "module": "malvinas-frontend"
+    },
+    {
+     "path": "malvinas-frontend/src/app/layout/app.layout.component.ts",
+     "kind": "code",
+     "module": "malvinas-frontend"
+    },
+    {
+     "path": "malvinas-frontend/src/assets/audit/changelog.json",
+     "kind": "code",
+     "module": "malvinas-frontend"
+    },
+    {
+     "path": "malvinas-frontend/src/styles.scss",
+     "kind": "code",
+     "module": "malvinas-frontend"
+    },
+    {
+     "path": "malvinas-personal-service/pom.xml",
+     "kind": "config",
+     "module": "malvinas-personal-service"
+    },
+    {
+     "path": "malvinas-personal-service/src/main/java/com/malvinas/personal/application/dto/employee/EmployeeRequest.java",
+     "kind": "code",
+     "module": "malvinas-personal-service"
+    },
+    {
+     "path": "malvinas-personal-service/src/main/java/com/malvinas/personal/infrastructure/exception/GlobalExceptionHandler.java",
+     "kind": "code",
+     "module": "malvinas-personal-service"
+    },
+    {
+     "path": "malvinas-personal-service/src/main/resources/application-dev.yml",
+     "kind": "config",
+     "module": "malvinas-personal-service"
+    },
+    {
+     "path": "malvinas-personal-service/src/main/resources/application-prod.yml",
+     "kind": "config",
+     "module": "malvinas-personal-service"
+    },
+    {
+     "path": "malvinas-reportes-service/.env.example",
+     "kind": "config",
+     "module": "malvinas-reportes-service"
+    },
+    {
+     "path": "malvinas-reportes-service/pom.xml",
+     "kind": "config",
+     "module": "malvinas-reportes-service"
+    },
+    {
+     "path": "malvinas-reportes-service/src/main/java/com/malvinas/reportes/ReportesServiceApplication.java",
+     "kind": "code",
+     "module": "malvinas-reportes-service"
+    },
+    {
+     "path": "malvinas-reportes-service/src/main/java/com/malvinas/reportes/audit/AuditController.java",
+     "kind": "code",
+     "module": "malvinas-reportes-service"
+    },
+    {
+     "path": "malvinas-reportes-service/src/main/java/com/malvinas/reportes/audit/AuditQueries.java",
+     "kind": "code",
+     "module": "malvinas-reportes-service"
+    },
+    {
+     "path": "malvinas-reportes-service/src/main/java/com/malvinas/reportes/audit/AuditSql.java",
+     "kind": "code",
+     "module": "malvinas-reportes-service"
+    },
+    {
+     "path": "malvinas-reportes-service/src/main/java/com/malvinas/reportes/audit/BackupService.java",
+     "kind": "code",
+     "module": "malvinas-reportes-service"
+    },
+    {
+     "path": "malvinas-reportes-service/src/main/java/com/malvinas/reportes/audit/HealthMonitor.java",
+     "kind": "code",
+     "module": "malvinas-reportes-service"
+    },
+    {
+     "path": "malvinas-reportes-service/src/main/java/com/malvinas/reportes/audit/TriggerInstaller.java",
+     "kind": "code",
+     "module": "malvinas-reportes-service"
+    },
+    {
+     "path": "malvinas-reportes-service/src/main/java/com/malvinas/reportes/config/SecurityConfig.java",
+     "kind": "code",
+     "module": "malvinas-reportes-service"
+    },
+    {
+     "path": "malvinas-reportes-service/src/main/java/com/malvinas/reportes/infrastructure/exception/GlobalExceptionHandler.java",
+     "kind": "code",
+     "module": "malvinas-reportes-service"
+    },
+    {
+     "path": "malvinas-reportes-service/src/main/java/com/malvinas/reportes/infrastructure/security/RequestHeaderAuthFilter.java",
+     "kind": "code",
+     "module": "malvinas-reportes-service"
+    },
+    {
+     "path": "malvinas-reportes-service/src/main/resources/application-dev.yml",
+     "kind": "config",
+     "module": "malvinas-reportes-service"
+    },
+    {
+     "path": "malvinas-reportes-service/src/main/resources/application-prod.yml",
+     "kind": "config",
+     "module": "malvinas-reportes-service"
+    },
+    {
+     "path": "malvinas-reportes-service/src/main/resources/db/migration/V1__audit.sql",
+     "kind": "db",
+     "module": "malvinas-reportes-service"
+    },
+    {
+     "path": "malvinas-reportes-service/src/test/java/com/malvinas/reportes/ReportesServiceApplicationTests.java",
+     "kind": "code",
+     "module": "malvinas-reportes-service"
+    },
+    {
+     "path": "malvinas-rutas-service/pom.xml",
+     "kind": "config",
+     "module": "malvinas-rutas-service"
+    },
+    {
+     "path": "malvinas-rutas-service/src/main/java/com/malvinas/rutas/application/dto/DeliveryPointRequest.java",
+     "kind": "code",
+     "module": "malvinas-rutas-service"
+    },
+    {
+     "path": "malvinas-rutas-service/src/main/java/com/malvinas/rutas/infrastructure/exception/GlobalExceptionHandler.java",
+     "kind": "code",
+     "module": "malvinas-rutas-service"
+    },
+    {
+     "path": "malvinas-rutas-service/src/main/resources/application-dev.yml",
+     "kind": "config",
+     "module": "malvinas-rutas-service"
+    },
+    {
+     "path": "malvinas-rutas-service/src/main/resources/application-prod.yml",
+     "kind": "config",
+     "module": "malvinas-rutas-service"
+    },
+    {
+     "path": "malvinas-vehiculos-service/pom.xml",
+     "kind": "config",
+     "module": "malvinas-vehiculos-service"
+    },
+    {
+     "path": "malvinas-vehiculos-service/src/main/java/com/malvinas/vehiculos/infrastructure/exception/GlobalExceptionHandler.java",
+     "kind": "code",
+     "module": "malvinas-vehiculos-service"
+    },
+    {
+     "path": "malvinas-vehiculos-service/src/main/resources/application-dev.yml",
+     "kind": "config",
+     "module": "malvinas-vehiculos-service"
+    },
+    {
+     "path": "malvinas-vehiculos-service/src/main/resources/application-prod.yml",
+     "kind": "config",
+     "module": "malvinas-vehiculos-service"
+    },
+    {
+     "path": "render.yaml",
+     "kind": "config",
+     "module": "(raíz)"
+    }
+   ]
+  },
+  {
+   "hash": "5dfc31c7",
+   "author": "Siequichh",
+   "email": "1***@users.noreply.github.com",
+   "date": "2026-11-18T14:36:13-05:00",
+   "message": "Merge branch 'dev'",
+   "files": []
+  },
   {
    "hash": "cc651267",
    "author": "Siequichh",
@@ -10,7 +442,7 @@
    "files": [
     {
      "path": ".gitignore",
-     "kind": "code",
+     "kind": "config",
      "module": "(raíz)"
     },
     {
@@ -311,6 +743,14 @@
    ]
   },
   {
+   "hash": "5fd00dcd",
+   "author": "Siequichh",
+   "email": "1***@users.noreply.github.com",
+   "date": "2026-07-15T18:38:44-05:00",
+   "message": "Merge branch 'dev'",
+   "files": []
+  },
+  {
    "hash": "6546974e",
    "author": "Siequichh",
    "email": "1***@users.noreply.github.com",
@@ -340,6 +780,14 @@
    ]
   },
   {
+   "hash": "be60e687",
+   "author": "Siequichh",
+   "email": "1***@users.noreply.github.com",
+   "date": "2026-07-15T17:55:49-05:00",
+   "message": "Merge branch 'dev'",
+   "files": []
+  },
+  {
    "hash": "c39656a4",
    "author": "Siequichh",
    "email": "1***@users.noreply.github.com",
@@ -365,6 +813,64 @@
      "path": "malvinas-rutas-service/src/main/java/com/malvinas/rutas/domain/service/impl/DispatchServiceImpl.java",
      "kind": "code",
      "module": "malvinas-rutas-service"
+    },
+    {
+     "path": "malvinas-rutas-service/src/main/resources/application-prod.yml",
+     "kind": "config",
+     "module": "malvinas-rutas-service"
+    },
+    {
+     "path": "malvinas-vehiculos-service/src/main/resources/application-prod.yml",
+     "kind": "config",
+     "module": "malvinas-vehiculos-service"
+    }
+   ]
+  },
+  {
+   "hash": "f970b31a",
+   "author": "Siequichh",
+   "email": "1***@users.noreply.github.com",
+   "date": "2026-07-15T17:28:31-05:00",
+   "message": "fix ddl-schemas production",
+   "files": [
+    {
+     "path": "malvinas-cargas-service/src/main/resources/application-prod.yml",
+     "kind": "config",
+     "module": "malvinas-cargas-service"
+    },
+    {
+     "path": "malvinas-personal-service/src/main/resources/application-prod.yml",
+     "kind": "config",
+     "module": "malvinas-personal-service"
+    },
+    {
+     "path": "malvinas-rutas-service/src/main/resources/application-prod.yml",
+     "kind": "config",
+     "module": "malvinas-rutas-service"
+    },
+    {
+     "path": "malvinas-vehiculos-service/src/main/resources/application-prod.yml",
+     "kind": "config",
+     "module": "malvinas-vehiculos-service"
+    }
+   ]
+  },
+  {
+   "hash": "66e08ce3",
+   "author": "Siequichh",
+   "email": "1***@users.noreply.github.com",
+   "date": "2026-07-15T17:15:57-05:00",
+   "message": "fix: error table creation",
+   "files": [
+    {
+     "path": "malvinas-cargas-service/src/main/resources/application-prod.yml",
+     "kind": "config",
+     "module": "malvinas-cargas-service"
+    },
+    {
+     "path": "malvinas-personal-service/src/main/resources/application-prod.yml",
+     "kind": "config",
+     "module": "malvinas-personal-service"
     },
     {
      "path": "malvinas-rutas-service/src/main/resources/application-prod.yml",
@@ -459,7 +965,7 @@
    "files": [
     {
      "path": ".gitignore",
-     "kind": "code",
+     "kind": "config",
      "module": "(raíz)"
     },
     {
@@ -998,7 +1504,7 @@
    "files": [
     {
      "path": ".gitignore",
-     "kind": "code",
+     "kind": "config",
      "module": "(raíz)"
     },
     {
@@ -1252,12 +1758,12 @@
     },
     {
      "path": ".gitignore",
-     "kind": "code",
+     "kind": "config",
      "module": "(raíz)"
     },
     {
      "path": ".idea/.gitignore",
-     "kind": "code",
+     "kind": "config",
      "module": ".idea"
     },
     {
@@ -1327,7 +1833,7 @@
     },
     {
      "path": "malvinas-api-gateway/.idea/.gitignore",
-     "kind": "code",
+     "kind": "config",
      "module": "malvinas-api-gateway"
     },
     {
