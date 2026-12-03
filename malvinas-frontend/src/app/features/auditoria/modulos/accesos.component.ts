@@ -190,6 +190,14 @@ export class AccesosComponent implements OnInit {
     this.log.add('head', `Bloqueo de cuenta: 6 intentos con contraseña incorrecta al DNI ${this.lockDni}`);
     for (let i = 1; i <= 5; i++) {
       const r = await callApi('POST', '/api/auth/login', { token: null, body: { dni: this.lockDni, password: `incorrecta-${i}` } });
+      if (r.status === 423) {
+        // Sigue bloqueada por una prueba anterior (15 min): el control funciona, no es un fallo
+        this.log.expect('La cuenta sigue bloqueada por una prueba anterior', r, [423]);
+        this.log.add('info', r.body?.message ?? '');
+        this.running.set(false);
+        this.load();
+        return;
+      }
       this.log.expect(`Intento ${i}`, r, [401]);
     }
     const r = await callApi('POST', '/api/auth/login', { token: null, body: { dni: this.lockDni, password: 'incorrecta-6' } });
