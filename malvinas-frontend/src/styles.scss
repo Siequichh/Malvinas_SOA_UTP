@@ -10,9 +10,20 @@
   --color-danger:  #ef4444;
 }
 
+/* ── Tokens de superficie ────────────────────────────────
+   PrimeNG 19 ya no define --p-surface-card/-border/-ground/-overlay (los renombro a
+   --p-content-*). Sin estos alias todas las .card, tablas y KPI quedaban sin fondo ni borde. */
+:root {
+  --p-surface-card: var(--p-content-background);
+  --p-surface-border: var(--p-content-border-color);
+  --p-surface-overlay: var(--p-content-hover-background);
+  --p-surface-ground: var(--p-surface-50);
+}
+
 /* ── Root / Dark mode ────────────────────────────────── */
 :root.app-dark {
   color-scheme: dark;
+  --p-surface-ground: var(--p-surface-950);
 }
 
 /* ── Global reset ────────────────────────────────────── */
@@ -248,3 +259,4 @@ a {
   border-radius: 3px;
   &:hover { background: var(--p-surface-overlay); }
 }
+

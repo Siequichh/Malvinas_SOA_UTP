@@ -2,6 +2,13 @@ spring:
   config:
     activate:
       on-profile: dev
+  datasource:
+    url: jdbc:postgresql://${LOCAL_DB_HOST:localhost}:5432/${LOCAL_DB_NAME:malvinas_db}
+    username: ${LOCAL_DB_USERNAME:postgres}
+    password: ${LOCAL_DB_PASSWORD:postgres}
+    hikari:
+      maximum-pool-size: 3
+      initialization-fail-timeout: -1   # el gateway arranca aunque la BD no este lista
 
 server:
   port: 8080
@@ -28,6 +35,9 @@ jwt:
   secret: malvinas-dev-secret-key-change-in-production
 
 management:
+  health:
+    db:
+      enabled: false   # la bitacora no debe tumbar el health check del gateway
   endpoints:
     web:
       exposure:

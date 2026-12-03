@@ -138,6 +138,23 @@ services:
         generateValue: true
       - key: JWT_SECRET
         sync: false  # MISMO valor que personal-service y auth-service
+      # Bitacora de accesos (audit.access_log)
+      - key: POSTGRESQL_HOST
+        fromDatabase:
+          name: malvinas-db
+          property: host
+      - key: POSTGRESQL_DB
+        fromDatabase:
+          name: malvinas-db
+          property: database
+      - key: POSTGRESQL_USER
+        fromDatabase:
+          name: malvinas-db
+          property: user
+      - key: POSTGRESQL_PASS
+        fromDatabase:
+          name: malvinas-db
+          property: password
 
   # ---------------------------------------------------------------------------
   # 5. vehiculos-service — Gestion de flota
@@ -260,7 +277,7 @@ services:
           property: password
 
   # ---------------------------------------------------------------------------
-  # 8. reportes-service — Dashboard y KPIs (sin BD)
+  # 8. reportes-service — Dashboard, KPIs y modulo de auditoria (esquema audit)
   # ---------------------------------------------------------------------------
   - type: web
     name: malvinas-reportes
@@ -282,6 +299,23 @@ services:
           type: web
           name: malvinas-api-gateway
           envVarKey: INTERNAL_KEY
+      # Auditoria: esquema audit (Flyway) + lectura de staff/vehicles/loads/routes
+      - key: POSTGRESQL_HOST
+        fromDatabase:
+          name: malvinas-db
+          property: host
+      - key: POSTGRESQL_DB
+        fromDatabase:
+          name: malvinas-db
+          property: database
+      - key: POSTGRESQL_USER
+        fromDatabase:
+          name: malvinas-db
+          property: user
+      - key: POSTGRESQL_PASS
+        fromDatabase:
+          name: malvinas-db
+          property: password
 
   # ---------------------------------------------------------------------------
   # 9. Frontend Angular — Static Site

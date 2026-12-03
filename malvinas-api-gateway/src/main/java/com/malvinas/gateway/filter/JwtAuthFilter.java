@@ -88,6 +88,10 @@ public class JwtAuthFilter implements Filter {
                 response.setStatus(HttpServletResponse.SC_UNAUTHORIZED); // refresh token no sirve como access
                 return;
             }
+            // Para la bitacora (AccessLogFilter): quien hizo el request
+            request.setAttribute(AccessLogFilter.ATTR_ID, decoded.getSubject());
+            request.setAttribute(AccessLogFilter.ATTR_ROLE, decoded.getClaim("role").asString());
+            request.setAttribute(AccessLogFilter.ATTR_NAME, decoded.getClaim("name").asString());
             chain.doFilter(withHeaders(request, Map.of(
                     INTERNAL_KEY_HEADER, internalKey,
                     "X-Employee-Id",   nz(decoded.getSubject()),

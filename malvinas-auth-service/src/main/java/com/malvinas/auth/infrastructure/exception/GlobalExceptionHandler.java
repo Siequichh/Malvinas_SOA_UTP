@@ -35,10 +35,12 @@ public class GlobalExceptionHandler {
                 new ErrorResponse(s.value(), s.getReasonPhrase(), ex.getReason(), LocalDateTime.now()));
     }
 
+    /** Fallas de dependencias (personal-service caido, circuit breaker abierto): 503 sin exponer detalles internos. */
     @ExceptionHandler(RuntimeException.class)
     public ResponseEntity<ErrorResponse> handleRuntime(RuntimeException ex) {
-        return ResponseEntity.badRequest().body(
-                new ErrorResponse(400, "Bad Request", ex.getMessage(), LocalDateTime.now()));
+        log.warn("Fallo en auth-service: {}", ex.getMessage());
+        return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(
+                new ErrorResponse(503, "Service Unavailable", "Servicio de autenticacion no disponible temporalmente", LocalDateTime.now()));
     }
 
     @ExceptionHandler(Exception.class)

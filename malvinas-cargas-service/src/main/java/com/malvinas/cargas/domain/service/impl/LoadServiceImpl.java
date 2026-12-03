@@ -33,6 +33,10 @@ public class LoadServiceImpl implements LoadService {
 
     @Override
     public LoadResponse create(LoadRequest request) {
+        if (!vehiculosClient.vehicleExists(request.vehiclePlate())) {
+            throw new com.malvinas.cargas.infrastructure.exception.BusinessException(
+                    "El vehiculo con placa " + request.vehiclePlate() + " no existe en la flota");
+        }
         Load load = new Load();
         load.setVehiclePlate(request.vehiclePlate());
         load.setMobilizerId(request.mobilizerId());

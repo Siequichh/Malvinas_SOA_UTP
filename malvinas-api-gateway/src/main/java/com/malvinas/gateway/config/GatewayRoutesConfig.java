@@ -75,4 +75,7 @@ public class GatewayRoutesConfig {
     @Bean public RouterFunction<ServerResponse> reportesKpisRoutes() {
         return proxy("reportes-kpis", "/api/kpis/**", reportesUri);
     }
+    @Bean public RouterFunction<ServerResponse> reportesAuditRoutes() {
+        return proxy("reportes-audit", "/api/audit/**", reportesUri);
+    }
 }

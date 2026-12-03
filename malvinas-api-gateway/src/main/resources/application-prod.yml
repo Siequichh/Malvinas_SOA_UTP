@@ -2,6 +2,13 @@ spring:
   config:
     activate:
       on-profile: prod
+  datasource:
+    url: jdbc:postgresql://${POSTGRESQL_HOST}:5432/${POSTGRESQL_DB}
+    username: ${POSTGRESQL_USER}
+    password: ${POSTGRESQL_PASS}
+    hikari:
+      maximum-pool-size: 3
+      initialization-fail-timeout: -1   # el gateway arranca aunque la BD no este lista
 
 # In prod every service is Eureka-registered → use lb:// for all routes
 routes:
@@ -29,6 +36,9 @@ jwt:
   secret: ${JWT_SECRET}
 
 management:
+  health:
+    db:
+      enabled: false   # la bitacora no debe tumbar el health check del gateway
   endpoints:
     web:
       exposure:

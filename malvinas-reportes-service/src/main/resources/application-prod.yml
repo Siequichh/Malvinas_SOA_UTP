@@ -2,6 +2,18 @@ spring:
   config:
     activate:
       on-profile: prod
+  datasource:
+    url: jdbc:postgresql://${POSTGRESQL_HOST}:5432/${POSTGRESQL_DB}
+    username: ${POSTGRESQL_USER}
+    password: ${POSTGRESQL_PASS}
+    hikari:
+      maximum-pool-size: 5
+  flyway:
+    enabled: true
+    schemas: audit
+    default-schema: audit
+    baseline-on-migrate: true
+    baseline-version: 0
   jackson:
     time-zone: America/Bogota
 
@@ -48,9 +60,9 @@ management:
 
 springdoc:
   api-docs:
-    path: /v3/api-docs
+    enabled: false   # sin documentacion publica de la API en produccion
   swagger-ui:
-    path: /swagger-ui.html
+    enabled: false
 
 logging:
   level:

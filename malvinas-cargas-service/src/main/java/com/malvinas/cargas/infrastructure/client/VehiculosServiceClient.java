@@ -31,5 +31,22 @@ public class VehiculosServiceClient {
         log.error("vehiculos-service unreachable — cannot update vehicle status plate={} code={}: {}", plate, statusCode, t.getMessage());
     }
 
+    /** true si la placa existe en la flota. Integridad referencial entre loads y vehicles (antes no se validaba). */
+    @CircuitBreaker(name = "vehiculos-service", fallbackMethod = "existsFallback")
+    public boolean vehicleExists(String plate) {
+        return restClient.get().uri("/api/vehicles/{plate}", plate)
+                .exchange((req, res) -> {
+                    if (res.getStatusCode().value() == 404) return false;
+                    if (res.getStatusCode().is2xxSuccessful()) return true;
+                    throw new IllegalStateException("vehiculos-service respondio " + res.getStatusCode().value());
+                });
+    }
+
+    public boolean existsFallback(String plate, Throwable t) {
+        log.error("vehiculos-service unreachable — cannot validate plate={}: {}", plate, t.getMessage());
+        throw new org.springframework.web.server.ResponseStatusException(
+                org.springframework.http.HttpStatus.SERVICE_UNAVAILABLE, "No se pudo validar el vehiculo, intente nuevamente");
+    }
+
     public record StatusChangeRequest(String newStatusCode, String reason, Long employeeId) {}
 }

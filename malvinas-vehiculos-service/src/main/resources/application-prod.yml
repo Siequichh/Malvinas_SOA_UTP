@@ -65,9 +65,9 @@ management:
 
 springdoc:
   api-docs:
-    path: /v3/api-docs
+    enabled: false   # sin documentacion publica de la API en produccion
   swagger-ui:
-    path: /swagger-ui.html
+    enabled: false
 
 logging:
   level:

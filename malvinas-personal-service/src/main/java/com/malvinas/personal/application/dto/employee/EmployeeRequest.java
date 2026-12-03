@@ -23,6 +23,9 @@ public record EmployeeRequest(
     @Size(max = 150)
     String email,
 
+    // Politica: minimo 8 caracteres con letras y numeros. Vacio = no cambiar (en edicion).
+    @Pattern(regexp = "^$|^(?=.*[A-Za-z])(?=.*\\d)\\S{8,72}$",
+             message = "La contrasena debe tener entre 8 y 72 caracteres, con letras y numeros, sin espacios")
     String password,
 
     @NotNull(message = "Rol es requerido")
